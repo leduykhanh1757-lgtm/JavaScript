@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<head>
+    <title>
+        Quan ly diem sinh vien
+    </title>
+    <style>
+        .button{
+            background-color: blue;
+            padding: 10px 40px;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            border-radius: 5px;
+            margin-left: 150px;
+        }
+        .button:hover{
+            background-color: aqua;
+            transform: scale(1.2);
+        }
+        body{
+            display: flex;
+            justify-content: center;
+        }
+        .khung{
+            width: 500px;
+        }
+        .text{
+            display: inline-block;
+            width: 150px;
+            text-align: right;
+        }
+        .khoi{
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="khung">
+    <p>
+        <span class="text">Lớp</span><span style="color: red;">*</span><span>:</span>
+        <span class="khoi">
+            <input type="radio" name="lop" value="Thiết kế web 01"> Thiết kế web 01 <br>
+            <input type="radio" name="lop" value="Thiết kế web 02"> Thiết kế web 02 <br>
+            <input type="radio" name="lop" value="Thiết kế web 03"> Thiết kế web 03 <br>
+        </span>
+    </p>
+    <p>
+        <span class="text">Mã sinh viên</span><span style="color: red;">*</span><span>:</span>
+        <input type="text" id="msv">
+    </p>
+    <p>
+        <span class="text">Loại điểm</span><span style="color: red;">*</span><span>:</span>
+        <select id="loaiDiem">
+            <option value="Chuyên cần"> Chuyên cần</option>
+            <option value="Giữa kì"> Giữa kì</option>
+            <option value="Bài tập lớn"> Bài tập lớn</option>
+            <option value="Cuối kì"> Cuối kì</option>
+        </select>
+    </p>
+    <p>
+        <span class="text">Điểm</span><span style="color: red;">*</span><span>:</span>
+        <input type="text" id="diem">
+    </p>
+    <button class="button" onclick="luu()">Lưu</button>
+    <a id="theLink"></a>
+
+    </div>
+    <script>
+        function luu(){
+           var lop = "";
+           var list = document.getElementsByName('lop');
+           for( var i =0;i<list.length;i++){
+               if(list[i].checked){
+                    lop = list[i].value;
+                }
+            }
+            var msv = document.getElementById('msv').value;
+            var loaiDiem = document.getElementById('loaiDiem').value;
+            var diem = document.getElementById('diem').value;
+            
+            if(diem == ""|| msv == ""){
+                alert("dien du thong tin di");
+                return;
+            }
+            var content = "Lớp " + lop + "\n" + "Mã sinh viên " + msv +"\n"+ "Loại điểm " + loaiDiem + "\n" +"Điểm "+diem+"\n";
+            var theLink = document.getElementById('theLink');
+            theLink.href = "data:text/plain;charset = utf-8," +encodeURIComponent(content);
+            theLink.download = "Diem" + msv + ".txt";
+            theLink.click();
+        }
+    </script>
+   
+</body>

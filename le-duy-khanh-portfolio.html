@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lê Duy Khánh - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --accent-color: #06b6d4;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #06b6d4 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: move 20s linear infinite;
+        }
+
+        @keyframes move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero .info {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: white;
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-item i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .info-item div h4 {
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .info-item div p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .about-image {
+            background: var(--gradient);
+            border-radius: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: white;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-category h3 i {
+            color: var(--primary-color);
+        }
+
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        /* Tools Section */
+        .tools {
+            background: var(--light);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.2);
+        }
+
+        .tool-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .tool-card h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Schedule Section */
+        .schedule {
+            background: white;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gradient);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .timeline-content h3 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .time {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-light);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--primary-color);
+            z-index: 1;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        .contact-item a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: row !important;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--primary-color);
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tool specific styles */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .calendar-day:hover {
+            background: var(--light);
+            border-color: var(--primary-color);
+        }
+
+        .calendar-day.today {
+            background: var(--gradient);
+            color: white;
+            font-weight: bold;
+        }
+
+        .calendar-day.has-event {
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .todo-item.completed {
+            opacity: 0.6;
+        }
+
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+        }
+
+        .todo-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .pomodoro-timer {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 2rem 0;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .timer-btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 50px;
+            background: var(--gradient);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .timer-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .time-tracker {
+            margin-top: 1rem;
+        }
+
+        .tracker-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .map-container {
+            height: 400px;
+            min-height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        .custom-marker {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        .notes-container {
+            margin-top: 1rem;
+        }
+
+        .note-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .note-item .delete-note {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .note-item .delete-note:hover {
+            color: #ef4444;
+        }
+
+        .weather-widget {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .weather-icon {
+            font-size: 4rem;
+            margin: 1rem 0;
+        }
+
+        .weather-temp {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">LDK</div>
+            <ul class="nav-links">
+                <li><a href="#home">Trang chủ</a></li>
+                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#skills">Kỹ năng</a></li>
+                <li><a href="#tools">Công cụ</a></li>
+                <li><a href="#schedule">Lịch trình</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <h1>Lê Duy Khánh</h1>
+            <p class="subtitle">Chuyên gia Quản lý Dự án & Phát triển</p>
+            <p class="info">25 tuổi | 5+ năm kinh nghiệm</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Về Tôi</h2>
+            <p class="section-subtitle">Tìm hiểu thêm về tôi và hành trình của tôi</p>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h3>Xin chào, tôi là Khánh!</h3>
+                    <p>Tôi là một chuyên gia quản lý dự án và phát triển với hơn 5 năm kinh nghiệm trong việc xây dựng và quản lý các dự án công nghệ. Với niềm đam mê về công nghệ và quản lý, tôi luôn tìm cách tối ưu hóa quy trình làm việc và nâng cao hiệu quả.</p>
+                    <p>Tôi tin rằng việc quản lý thời gian hiệu quả là chìa khóa thành công. Vì vậy, tôi luôn sử dụng các công cụ quản lý thời gian và lập kế hoạch chi tiết để đảm bảo mọi dự án được hoàn thành đúng hạn và đạt chất lượng cao.</p>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-birthday-cake"></i>
+                            <div>
+                                <h4>Tuổi</h4>
+                                <p>25 tuổi</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-briefcase"></i>
+                            <div>
+                                <h4>Nghề nghiệp</h4>
+                                <p>Project Manager</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Địa điểm</h4>
+                                <p>Hà Nội, Việt Nam</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <h4>Học vấn</h4>
+                                <p>Đại học Công nghệ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image fade-in">
+                    <div style="position: relative; z-index: 1; text-align: center;">
+                        <i class="fas fa-rocket" style="font-size: 4rem;"></i>
+                        <p style="margin-top: 1rem;">Đam mê & Sáng tạo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Kỹ Năng</h2>
+            <p class="section-subtitle">Những kỹ năng và chuyên môn của tôi</p>
+            <div class="skills-grid">
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-code"></i> Kỹ thuật</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>JavaScript</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Python</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>React</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Node.js</span>
+                            <span>82%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 82%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-project-diagram"></i> Quản lý</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Quản lý Dự án</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Agile/Scrum</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Quản lý Nhóm</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Lập kế hoạch</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 92%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3><i class="fas fa-tools"></i> Khác</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Giao tiếp</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Giải quyết Vấn đề</span>
+                            <span>93%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 93%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Lãnh đạo</span>
+                            <span>87%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 87%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Quản lý Thời gian</span>
+                            <span>95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="tools" id="tools">
+        <div class="container">
+            <h2 class="section-title">Công Cụ Quản Lý Thời Gian</h2>
+            <p class="section-subtitle">Những công cụ tôi sử dụng để tối ưu hóa công việc</p>
+            <div class="tools-grid">
+                <div class="tool-card fade-in" data-tool="calendar" style="cursor: pointer;">
+                    <div class="tool-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h4>Google Calendar</h4>
+                    <p>Lập lịch và quản lý thời gian biểu hàng ngày</p>
+                </div>
+                <div class="tool-card fade-in" data-tool="todo" style="cursor: pointer;">
+                    <div class="tool-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h4>Trello</h4>
+                    <p>Quản lý công việc và dự án theo Kanban</p>
+                </div>
+                <div class="tool-card fade-in" data-tool="notes" style="cursor: pointer;">
+                    <div class="tool-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h4>Notion</h4>
+                    <p>Ghi chú, lập kế hoạch và quản lý kiến thức</p>
+                </div>
+                <div class="tool-card fade-in" data-tool="tracker" style="cursor: pointer;">
+                    <div class="tool-icon">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <h4>RescueTime</h4>
+                    <p>Theo dõi thời gian sử dụng máy tính</p>
+                </div>
+                <div class="tool-card fade-in" data-tool="todo" style="cursor: pointer;">
+                    <div class="tool-icon">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <h4>Asana</h4>
+                    <p>Quản lý dự án và theo dõi tiến độ</p>
+                </div>
+                <div class="tool-card fade-in" data-tool="pomodoro" style="cursor: pointer;">
+                    <div class="tool-icon">
+                        <i class="fas fa-focus"></i>
+                    </div>
+                    <h4>Forest</h4>
+                    <p>Pomodoro timer để tập trung làm việc</p>
+                </div>
+                <div class="tool-card fade-in" data-tool="maps" style="cursor: pointer;">
+                    <div class="tool-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h4>Google Maps</h4>
+                    <p>Lập kế hoạch đường đi và di chuyển</p>
+                </div>
+                <div class="tool-card fade-in" data-tool="notes" style="cursor: pointer;">
+                    <div class="tool-icon">
+                        <i class="fas fa-sticky-note"></i>
+                    </div>
+                    <h4>Evernote</h4>
+                    <p>Ghi chú nhanh và lưu trữ thông tin</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="schedule" id="schedule">
+        <div class="container">
+            <h2 class="section-title">Lịch Trình & Đường Đi</h2>
+            <p class="section-subtitle">Thời gian biểu và kế hoạch di chuyển của tôi</p>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="time">07:00 - 08:00</div>
+                        <h3>Buổi sáng</h3>
+                        <p>Thức dậy, tập thể dục, ăn sáng và chuẩn bị cho ngày làm việc</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="time">08:00 - 09:00</div>
+                        <h3>Di chuyển đến văn phòng</h3>
+                        <p>Đường đi: Từ nhà (Quận Cầu Giấy) → Văn phòng (Quận Hoàn Kiếm) - 30 phút bằng xe máy</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="time">09:00 - 12:00</div>
+                        <h3>Làm việc buổi sáng</h3>
+                        <p>Họp nhóm, xem xét tiến độ dự án, làm việc trên các task quan trọng</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="time">12:00 - 13:30</div>
+                        <h3>Nghỉ trưa</h3>
+                        <p>Ăn trưa và nghỉ ngơi, có thể đi bộ quanh khu vực văn phòng</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="time">13:30 - 17:30</div>
+                        <h3>Làm việc buổi chiều</h3>
+                        <p>Tiếp tục công việc, họp với khách hàng, review code và tài liệu</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="time">17:30 - 18:30</div>
+                        <h3>Di chuyển về nhà</h3>
+                        <p>Đường đi: Từ văn phòng → Nhà - 45 phút (tránh giờ cao điểm)</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="time">19:00 - 21:00</div>
+                        <h3>Buổi tối</h3>
+                        <p>Ăn tối, học tập, đọc sách hoặc làm việc cá nhân</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <div class="time">21:00 - 22:30</div>
+                        <h3>Thư giãn</h3>
+                        <p>Xem phim, nghe nhạc, dành thời gian cho gia đình</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Liên Hệ</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">Hãy kết nối với tôi</p>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item fade-in">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <a href="mailto:leduykhanh@email.com">leduykhanh@email.com</a>
+                    </div>
+                    <div class="contact-item fade-in">
+                        <i class="fas fa-phone"></i>
+                        <h4>Điện thoại</h4>
+                        <a href="tel:+84123456789">+84 123 456 789</a>
+                    </div>
+                    <div class="contact-item fade-in">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Địa chỉ</h4>
+                        <p>Cầu Giấy, Hà Nội</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="toolModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Lê Duy Khánh. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.15)';
+            } else {
+                nav.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Skill bar animation
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+                    entry.target.classList.add('animated');
+                    const skillBars = entry.target.querySelectorAll('.skill-progress');
+                    skillBars.forEach(bar => {
+                        const width = bar.style.width;
+                        bar.style.width = '0%';
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-category').forEach(el => {
+            skillObserver.observe(el);
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('toolModal');
+        const modalBody = document.getElementById('modalBody');
+        const closeModal = document.querySelector('.close-modal');
+
+        // Open modal on tool card click
+        document.querySelectorAll('.tool-card[data-tool]').forEach(card => {
+            card.addEventListener('click', () => {
+                const tool = card.getAttribute('data-tool');
+                openToolModal(tool);
+            });
+        });
+
+        // Close modal
+        function closeModalFunc() {
+            modal.classList.remove('active');
+            // Clean up intervals
+            if (pomodoroInterval) {
+                clearInterval(pomodoroInterval);
+                pomodoroInterval = null;
+            }
+            if (trackerInterval) {
+                clearInterval(trackerInterval);
+                trackerInterval = null;
+            }
+            // Don't destroy map, just hide it
+        }
+
+        closeModal.addEventListener('click', closeModalFunc);
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModalFunc();
+            }
+        });
+
+        // Tool modals content
+        function openToolModal(tool) {
+            modal.classList.add('active');
+            let content = '';
+
+            switch(tool) {
+                case 'calendar':
+                    content = getCalendarContent();
+                    break;
+                case 'todo':
+                    content = getTodoContent();
+                    break;
+                case 'notes':
+                    content = getNotesContent();
+                    break;
+                case 'pomodoro':
+                    content = getPomodoroContent();
+                    break;
+                case 'maps':
+                    content = getMapsContent();
+                    break;
+                case 'tracker':
+                    content = getTrackerContent();
+                    break;
+            }
+
+            modalBody.innerHTML = content;
+            
+            // Initialize tool after modal opens
+            setTimeout(() => {
+                if (tool === 'calendar') {
+                    initCalendar();
+                    document.getElementById('eventTitle')?.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') addEvent();
+                    });
+                }
+                if (tool === 'todo') {
+                    initTodo();
+                    document.getElementById('todoInput')?.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') addTodo();
+                    });
+                }
+                if (tool === 'notes') {
+                    initNotes();
+                }
+                if (tool === 'pomodoro') initPomodoro();
+                if (tool === 'maps') {
+                    initMaps();
+                    document.getElementById('toLocation')?.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') findRoute();
+                    });
+                }
+                if (tool === 'tracker') initTracker();
+            }, 100);
+        }
+
+        // Calendar
+        function getCalendarContent() {
+            return `
+                <div class="modal-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Lịch Hẹn</h2>
+                    <p>Quản lý lịch trình và sự kiện của bạn</p>
+                </div>
+                <div>
+                    <input type="date" id="eventDate" class="todo-input">
+                    <input type="text" id="eventTitle" class="todo-input" placeholder="Tiêu đề sự kiện">
+                    <input type="time" id="eventTime" class="todo-input">
+                    <button class="timer-btn" onclick="addEvent()">Thêm sự kiện</button>
+                </div>
+                <div id="calendarContainer"></div>
+            `;
+        }
+
+        function initCalendar() {
+            renderCalendar();
+            loadEvents();
+        }
+
+        function renderCalendar() {
+            const container = document.getElementById('calendarContainer');
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            const dayNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+            let html = '<div class="calendar-grid">';
+            
+            dayNames.forEach(day => {
+                html += `<div style="font-weight: bold; text-align: center;">${day}</div>`;
+            });
+            
+            for (let i = 0; i < firstDay; i++) {
+                html += '<div></div>';
+            }
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const isToday = day === now.getDate() && month === now.getMonth();
+                const hasEvent = hasEventOnDate(dateStr);
+                html += `<div class="calendar-day ${isToday ? 'today' : ''} ${hasEvent ? 'has-event' : ''}" data-date="${dateStr}">${day}</div>`;
+            }
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function hasEventOnDate(dateStr) {
+            const events = JSON.parse(localStorage.getItem('calendarEvents') || '[]');
+            return events.some(e => e.date === dateStr);
+        }
+
+        function addEvent() {
+            const date = document.getElementById('eventDate').value;
+            const title = document.getElementById('eventTitle').value;
+            const time = document.getElementById('eventTime').value;
+            
+            if (!date || !title) {
+                alert('Vui lòng điền đầy đủ thông tin');
+                return;
+            }
+            
+            const events = JSON.parse(localStorage.getItem('calendarEvents') || '[]');
+            events.push({ date, title, time });
+            localStorage.setItem('calendarEvents', JSON.stringify(events));
+            
+            document.getElementById('eventTitle').value = '';
+            document.getElementById('eventTime').value = '';
+            renderCalendar();
+        }
+
+        function loadEvents() {
+            const events = JSON.parse(localStorage.getItem('calendarEvents') || '[]');
+            const today = new Date().toISOString().split('T')[0];
+            const todayEvents = events.filter(e => e.date === today);
+            // Could display today's events here
+        }
+
+        // Todo List
+        function getTodoContent() {
+            return `
+                <div class="modal-header">
+                    <h2><i class="fas fa-tasks"></i> Quản Lý Công Việc</h2>
+                    <p>Thêm và quản lý danh sách công việc của bạn</p>
+                </div>
+                <div>
+                    <input type="text" id="todoInput" class="todo-input" placeholder="Thêm công việc mới...">
+                    <button class="timer-btn" onclick="addTodo()">Thêm</button>
+                </div>
+                <div id="todoList"></div>
+            `;
+        }
+
+        function initTodo() {
+            renderTodos();
+        }
+
+        function renderTodos() {
+            const todos = JSON.parse(localStorage.getItem('todos') || '[]');
+            const container = document.getElementById('todoList');
+            
+            if (todos.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-light);">Chưa có công việc nào</p>';
+                return;
+            }
+            
+            container.innerHTML = todos.map((todo, index) => `
+                <div class="todo-item ${todo.completed ? 'completed' : ''}">
+                    <input type="checkbox" ${todo.completed ? 'checked' : ''} onchange="toggleTodo(${index})">
+                    <span class="todo-text">${todo.text}</span>
+                    <button onclick="deleteTodo(${index})" style="margin-left: auto; background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Xóa</button>
+                </div>
+            `).join('');
+        }
+
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const text = input.value.trim();
+            if (!text) return;
+            
+            const todos = JSON.parse(localStorage.getItem('todos') || '[]');
+            todos.push({ text, completed: false });
+            localStorage.setItem('todos', JSON.stringify(todos));
+            
+            input.value = '';
+            renderTodos();
+        }
+
+        function toggleTodo(index) {
+            const todos = JSON.parse(localStorage.getItem('todos') || '[]');
+            todos[index].completed = !todos[index].completed;
+            localStorage.setItem('todos', JSON.stringify(todos));
+            renderTodos();
+        }
+
+        function deleteTodo(index) {
+            const todos = JSON.parse(localStorage.getItem('todos') || '[]');
+            todos.splice(index, 1);
+            localStorage.setItem('todos', JSON.stringify(todos));
+            renderTodos();
+        }
+
+        // Notes
+        function getNotesContent() {
+            return `
+                <div class="modal-header">
+                    <h2><i class="fas fa-sticky-note"></i> Ghi Chú</h2>
+                    <p>Lưu trữ và quản lý ghi chú của bạn</p>
+                </div>
+                <div>
+                    <input type="text" id="noteTitle" class="todo-input" placeholder="Tiêu đề ghi chú">
+                    <textarea id="noteContent" class="todo-input" placeholder="Nội dung ghi chú..." rows="4"></textarea>
+                    <button class="timer-btn" onclick="addNote()">Lưu ghi chú</button>
+                </div>
+                <div class="notes-container" id="notesList"></div>
+            `;
+        }
+
+        function initNotes() {
+            renderNotes();
+        }
+
+        function renderNotes() {
+            const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+            const container = document.getElementById('notesList');
+            
+            if (notes.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-light);">Chưa có ghi chú nào</p>';
+                return;
+            }
+            
+            container.innerHTML = notes.map((note, index) => `
+                <div class="note-item">
+                    <h4>${note.title}</h4>
+                    <p>${note.content}</p>
+                    <span class="delete-note" onclick="deleteNote(${index})"><i class="fas fa-trash"></i></span>
+                </div>
+            `).join('');
+        }
+
+        function addNote() {
+            const title = document.getElementById('noteTitle').value.trim();
+            const content = document.getElementById('noteContent').value.trim();
+            if (!title || !content) {
+                alert('Vui lòng điền đầy đủ thông tin');
+                return;
+            }
+            
+            const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+            notes.push({ title, content });
+            localStorage.setItem('notes', JSON.stringify(notes));
+            
+            document.getElementById('noteTitle').value = '';
+            document.getElementById('noteContent').value = '';
+            renderNotes();
+        }
+
+        function deleteNote(index) {
+            const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+            notes.splice(index, 1);
+            localStorage.setItem('notes', JSON.stringify(notes));
+            renderNotes();
+        }
+
+        // Pomodoro Timer
+        let pomodoroInterval = null;
+        let pomodoroTime = 25 * 60; // 25 minutes in seconds
+
+        function getPomodoroContent() {
+            return `
+                <div class="modal-header">
+                    <h2><i class="fas fa-focus"></i> Pomodoro Timer</h2>
+                    <p>Kỹ thuật Pomodoro để tập trung làm việc</p>
+                </div>
+                <div class="pomodoro-timer">
+                    <div class="timer-display" id="pomodoroDisplay">25:00</div>
+                    <div class="timer-controls">
+                        <button class="timer-btn" onclick="startPomodoro()">Bắt đầu</button>
+                        <button class="timer-btn" onclick="pausePomodoro()">Tạm dừng</button>
+                        <button class="timer-btn" onclick="resetPomodoro()">Đặt lại</button>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <button class="timer-btn" onclick="setPomodoroTime(25)">25 phút</button>
+                        <button class="timer-btn" onclick="setPomodoroTime(15)">15 phút</button>
+                        <button class="timer-btn" onclick="setPomodoroTime(5)">5 phút</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initPomodoro() {
+            updatePomodoroDisplay();
+        }
+
+        function updatePomodoroDisplay() {
+            const minutes = Math.floor(pomodoroTime / 60);
+            const seconds = pomodoroTime % 60;
+            document.getElementById('pomodoroDisplay').textContent = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function startPomodoro() {
+            if (pomodoroInterval) return;
+            
+            pomodoroInterval = setInterval(() => {
+                if (pomodoroTime > 0) {
+                    pomodoroTime--;
+                    updatePomodoroDisplay();
+                } else {
+                    clearInterval(pomodoroInterval);
+                    pomodoroInterval = null;
+                    alert('Hết giờ! Nghỉ ngơi một chút nhé!');
+                }
+            }, 1000);
+        }
+
+        function pausePomodoro() {
+            if (pomodoroInterval) {
+                clearInterval(pomodoroInterval);
+                pomodoroInterval = null;
+            }
+        }
+
+        function resetPomodoro() {
+            pausePomodoro();
+            pomodoroTime = 25 * 60;
+            updatePomodoroDisplay();
+        }
+
+        function setPomodoroTime(minutes) {
+            pausePomodoro();
+            pomodoroTime = minutes * 60;
+            updatePomodoroDisplay();
+        }
+
+        // Maps
+        let map = null;
+        let mapMarkers = [];
+        let mapRoute = null;
+
+        function getMapsContent() {
+            return `
+                <div class="modal-header">
+                    <h2><i class="fas fa-route"></i> Lập Kế Hoạch Đường Đi</h2>
+                    <p>Tìm đường đi tối ưu giữa các địa điểm</p>
+                </div>
+                <div>
+                    <input type="text" id="fromLocation" class="todo-input" placeholder="Điểm xuất phát (VD: Cầu Giấy, Hà Nội)" value="Cầu Giấy, Hà Nội">
+                    <input type="text" id="toLocation" class="todo-input" placeholder="Điểm đến (VD: Hoàn Kiếm, Hà Nội)" value="Hoàn Kiếm, Hà Nội">
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                        <button class="timer-btn" onclick="findRoute()" style="flex: 1;">Tìm đường</button>
+                        <button class="timer-btn" onclick="clearRoute()" style="background: #ef4444;">Xóa</button>
+                    </div>
+                </div>
+                <div class="map-container" id="mapContainer" style="min-height: 400px;"></div>
+                <div id="routeInfo" style="margin-top: 1rem;"></div>
+            `;
+        }
+
+        function initMaps() {
+            // Small delay to ensure container is rendered
+            setTimeout(() => {
+                const container = document.getElementById('mapContainer');
+                if (!container) return;
+                
+                // If map doesn't exist, create it
+                if (!map) {
+                    map = L.map('mapContainer', {
+                        zoomControl: true
+                    }).setView([21.0285, 105.8542], 12);
+                    
+                    // Add tile layer
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '© OpenStreetMap contributors',
+                        maxZoom: 19
+                    }).addTo(map);
+                } else {
+                    // Map exists, just invalidate size to fix rendering
+                    map.invalidateSize();
+                }
+                
+                // Ensure proper rendering after modal animation
+                setTimeout(() => {
+                    if (map) {
+                        map.invalidateSize();
+                        // Reset view if no route is displayed
+                        if (!mapRoute) {
+                            map.setView([21.0285, 105.8542], 12);
+                        }
+                    }
+                }, 300);
+            }, 50);
+        }
+
+        function clearRoute() {
+            if (map) {
+                // Remove all markers
+                mapMarkers.forEach(marker => map.removeLayer(marker));
+                mapMarkers = [];
+                
+                // Remove route
+                if (mapRoute) {
+                    map.removeLayer(mapRoute);
+                    mapRoute = null;
+                }
+                
+                // Reset view
+                map.setView([21.0285, 105.8542], 12);
+                
+                // Clear info
+                document.getElementById('routeInfo').innerHTML = '';
+            }
+        }
+
+        async function findRoute() {
+            const from = document.getElementById('fromLocation').value;
+            const to = document.getElementById('toLocation').value;
+            
+            if (!from || !to) {
+                alert('Vui lòng nhập địa điểm');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('routeInfo').innerHTML = '<div style="text-align: center; padding: 1rem;">Đang tìm đường...</div>';
+
+            try {
+                // Step 1: Geocoding - Convert addresses to coordinates
+                const fromResponse = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(from)}&limit=1&countrycodes=vn`);
+                const fromData = await fromResponse.json();
+                
+                const toResponse = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(to)}&limit=1&countrycodes=vn`);
+                const toData = await toResponse.json();
+                
+                if (fromData.length === 0 || toData.length === 0) {
+                    alert('Không tìm thấy địa điểm. Vui lòng thử lại với tên địa điểm cụ thể hơn.');
+                    document.getElementById('routeInfo').innerHTML = '';
+                    return;
+                }
+                
+                const fromLat = parseFloat(fromData[0].lat);
+                const fromLon = parseFloat(fromData[0].lon);
+                const toLat = parseFloat(toData[0].lat);
+                const toLon = parseFloat(toData[0].lon);
+                
+                // Clear previous route
+                clearRoute();
+                
+                // Step 2: Get route from OSRM (Open Source Routing Machine)
+                // Using OSRM demo server (free, no API key needed)
+                const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${fromLon},${fromLat};${toLon},${toLat}?overview=full&geometries=geojson&steps=true`;
+                
+                const routeResponse = await fetch(osrmUrl);
+                const routeData = await routeResponse.json();
+                
+                if (routeData.code !== 'Ok' || !routeData.routes || routeData.routes.length === 0) {
+                    // Fallback to straight line if OSRM fails
+                    console.warn('OSRM routing failed, using straight line');
+                    drawStraightLine(fromLat, fromLon, toLat, toLon, from, to);
+                    return;
+                }
+                
+                const route = routeData.routes[0];
+                const geometry = route.geometry.coordinates;
+                
+                // Convert GeoJSON coordinates [lon, lat] to Leaflet [lat, lon]
+                const latLngs = geometry.map(coord => [coord[1], coord[0]]);
+                
+                // Draw route on map
+                mapRoute = L.polyline(latLngs, {
+                    color: '#2563eb',
+                    weight: 5,
+                    opacity: 0.8
+                }).addTo(map);
+                
+                // Add custom start/end markers
+                const startIcon = L.divIcon({
+                    className: 'custom-marker',
+                    html: '<div style="background: #10b981; width: 30px; height: 30px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>',
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 15]
+                });
+                
+                const endIcon = L.divIcon({
+                    className: 'custom-marker',
+                    html: '<div style="background: #ef4444; width: 30px; height: 30px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>',
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 15]
+                });
+                
+                const startMarker = L.marker([fromLat, fromLon], {icon: startIcon})
+                    .addTo(map)
+                    .bindPopup(`<strong>Điểm xuất phát:</strong><br>${from}`);
+                
+                const endMarker = L.marker([toLat, toLon], {icon: endIcon})
+                    .addTo(map)
+                    .bindPopup(`<strong>Điểm đến:</strong><br>${to}`);
+                
+                mapMarkers = [startMarker, endMarker];
+                
+                // Fit map to show entire route
+                map.fitBounds(mapRoute.getBounds(), {padding: [50, 50]});
+                
+                // Display route information
+                const distance = (route.distance / 1000).toFixed(2); // Convert meters to km
+                const duration = Math.round(route.duration / 60); // Convert seconds to minutes
+                
+                // Get turn-by-turn directions
+                let directionsHtml = '';
+                if (route.legs && route.legs[0] && route.legs[0].steps) {
+                    directionsHtml = '<div style="margin-top: 1rem; max-height: 200px; overflow-y: auto;">';
+                    directionsHtml += '<strong>Hướng dẫn đường đi:</strong><ol style="margin-top: 0.5rem; padding-left: 1.5rem;">';
+                    route.legs[0].steps.slice(0, 10).forEach((step, index) => {
+                        const instruction = step.maneuver.instruction || 'Tiếp tục';
+                        directionsHtml += `<li style="margin-bottom: 0.5rem; font-size: 0.9rem;">${instruction}</li>`;
+                    });
+                    directionsHtml += '</ol></div>';
+                }
+                
+                document.getElementById('routeInfo').innerHTML = `
+                    <div style="background: var(--light); padding: 1.5rem; border-radius: 10px;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                            <div>
+                                <strong style="color: var(--primary-color);">Khoảng cách</strong><br>
+                                <span style="font-size: 1.5rem; font-weight: bold;">${distance} km</span>
+                            </div>
+                            <div>
+                                <strong style="color: var(--primary-color);">Thời gian</strong><br>
+                                <span style="font-size: 1.5rem; font-weight: bold;">${duration} phút</span>
+                            </div>
+                        </div>
+                        ${directionsHtml}
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Có lỗi xảy ra khi tìm đường. Vui lòng thử lại.');
+                document.getElementById('routeInfo').innerHTML = '';
+            }
+        }
+
+        function drawStraightLine(fromLat, fromLon, toLat, toLon, from, to) {
+            // Fallback: draw straight line
+            clearRoute();
+            
+            mapRoute = L.polyline([[fromLat, fromLon], [toLat, toLon]], {
+                color: '#2563eb',
+                weight: 3,
+                dashArray: '10, 5'
+            }).addTo(map);
+            
+            const startMarker = L.marker([fromLat, fromLon])
+                .addTo(map)
+                .bindPopup(`Điểm xuất phát: ${from}`);
+            
+            const endMarker = L.marker([toLat, toLon])
+                .addTo(map)
+                .bindPopup(`Điểm đến: ${to}`);
+            
+            mapMarkers = [startMarker, endMarker];
+            map.fitBounds([[fromLat, fromLon], [toLat, toLon]], {padding: [50, 50]});
+            
+            const distance = calculateDistance(fromLat, fromLon, toLat, toLon);
+            document.getElementById('routeInfo').innerHTML = `
+                <div style="background: var(--light); padding: 1rem; border-radius: 10px;">
+                    <strong>Thông tin đường đi (ước tính):</strong><br>
+                    Khoảng cách: ${distance.toFixed(2)} km<br>
+                    Thời gian ước tính: ${Math.round(distance * 2)} phút (xe máy)
+                </div>
+            `;
+        }
+
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371; // Radius of the Earth in km
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                    Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+
+        // Time Tracker
+        let trackerInterval = null;
+        let trackerStartTime = null;
+        let trackedActivities = JSON.parse(localStorage.getItem('trackedActivities') || '[]');
+
+        function getTrackerContent() {
+            return `
+                <div class="modal-header">
+                    <h2><i class="fas fa-stopwatch"></i> Theo Dõi Thời Gian</h2>
+                    <p>Theo dõi thời gian làm việc của bạn</p>
+                </div>
+                <div>
+                    <input type="text" id="activityName" class="todo-input" placeholder="Tên hoạt động">
+                    <button class="timer-btn" onclick="startTracking()">Bắt đầu theo dõi</button>
+                    <button class="timer-btn" onclick="stopTracking()">Dừng</button>
+                </div>
+                <div class="time-tracker" id="trackerDisplay">
+                    <div style="text-align: center; font-size: 2rem; margin: 1rem 0;" id="currentTime">00:00:00</div>
+                </div>
+                <div id="trackedActivitiesList"></div>
+            `;
+        }
+
+        function initTracker() {
+            renderTrackedActivities();
+            if (trackerInterval) {
+                startTracking();
+            }
+        }
+
+        function startTracking() {
+            const activityName = document.getElementById('activityName').value.trim();
+            if (!activityName) {
+                alert('Vui lòng nhập tên hoạt động');
+                return;
+            }
+            
+            if (trackerInterval) {
+                stopTracking();
+            }
+            
+            trackerStartTime = Date.now();
+            trackerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - trackerStartTime) / 1000);
+                const hours = Math.floor(elapsed / 3600);
+                const minutes = Math.floor((elapsed % 3600) / 60);
+                const seconds = elapsed % 60;
+                document.getElementById('currentTime').textContent = 
+                    `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function stopTracking() {
+            if (trackerInterval) {
+                clearInterval(trackerInterval);
+                trackerInterval = null;
+                
+                const activityName = document.getElementById('activityName').value.trim();
+                if (activityName && trackerStartTime) {
+                    const duration = Math.floor((Date.now() - trackerStartTime) / 1000);
+                    trackedActivities.push({
+                        name: activityName,
+                        duration: duration,
+                        date: new Date().toISOString()
+                    });
+                    localStorage.setItem('trackedActivities', JSON.stringify(trackedActivities));
+                    document.getElementById('activityName').value = '';
+                    renderTrackedActivities();
+                }
+                
+                document.getElementById('currentTime').textContent = '00:00:00';
+                trackerStartTime = null;
+            }
+        }
+
+        function renderTrackedActivities() {
+            const container = document.getElementById('trackedActivitiesList');
+            if (trackedActivities.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-light);">Chưa có hoạt động nào được theo dõi</p>';
+                return;
+            }
+            
+            container.innerHTML = trackedActivities.slice(-10).reverse().map(activity => {
+                const hours = Math.floor(activity.duration / 3600);
+                const minutes = Math.floor((activity.duration % 3600) / 60);
+                const date = new Date(activity.date).toLocaleDateString('vi-VN');
+                return `
+                    <div class="tracker-item">
+                        <div>
+                            <strong>${activity.name}</strong><br>
+                            <small>${date}</small>
+                        </div>
+                        <div>${hours}h ${minutes}m</div>
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>

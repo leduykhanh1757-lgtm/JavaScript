@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ảnh xoay & nhấp nháy kiểu bar</title>
+<style>
+  
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    animation: bgColor 6s infinite;
+  }
+
+  @keyframes bgColor {
+    0%   { background: red; }
+    20%  { background: blue; }
+    40%  { background: green; }
+    60%  { background: purple; }
+    80%  { background: yellow; }
+    100% { background: red; }
+  }
+
+  .image-row{
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .image-box{
+    flex: 1 1 260px;
+    max-width: 33%;
+    min-width: 180px;
+  }
+
+  .image-box img{
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+
+  
+    animation: spin 6s linear infinite, barBlink 1.5s ease-in-out infinite;
+    transform-origin: center center;
+  }
+
+  #bg-video {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  z-index: -1; 
+}
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  @keyframes barBlink {
+    0%   { box-shadow: 0 0 20px red;    filter: brightness(1.2); }
+    25%  { box-shadow: 0 0 25px blue;   filter: brightness(1.4); }
+    50%  { box-shadow: 0 0 30px green;  filter: brightness(1.6); }
+    75%  { box-shadow: 0 0 35px purple; filter: brightness(1.4); }
+    100% { box-shadow: 0 0 20px yellow; filter: brightness(1.2); }
+  }
+
+  @media (max-width: 800px){
+    .image-box{ max-width: 48%; }
+  }
+  @media (max-width: 520px){
+    .image-box{ max-width: 100%; }
+    .image-box img{ height: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="image-row">
+  <div class="image-box">
+    <img src="https://scontent.fhan5-8.fna.fbcdn.net/v/t1.15752-9/506943325_2149998145504233_4666379098751381937_n.png?_nc_cat=108&ccb=1-7&_nc_sid=0024fc&_nc_ohc=qDRd13tBmMsQ7kNvwEg_zkT&_nc_oc=AdnzGLZVIr9qKGiFFZbVoO4o-TUFdRDuPeSFYXWAlbQSRvFHTF49oFNmxBkyNTzPg-0&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fhan5-8.fna&oh=03_Q7cD3AFWwyb8bJipJ_gvbwI-CzYXUE0rTedQV3hGBs59akFiMQ&oe=68D3EC5B" alt="Ảnh 1">
+  </div>
+
+  <div class="image-box">
+    <img src="https://scontent.fhan12-1.fna.fbcdn.net/v/t1.15752-9/530484912_4265785400320085_4704977909557140453_n.jpg?stp=dst-jpg_s640x640_tt6&_nc_cat=105&ccb=1-7&_nc_sid=0024fc&_nc_eui2=AeGXU6qzrDln4GAZhT_e_XMw5b8M7Q5Xk5_lvwztDleTnyiJbniOq57PZ5cEVywfD46sZEnMauw0o4wYm1ci1MoQ&_nc_ohc=xDFcnrxkc6oQ7kNvwGLJUyB&_nc_oc=AdlgWhm8VxZVwseOe5bkRTdgOsFA9RV8Bs-4YZMu99pkW6r_2O3AMfnmgfiRperPnFo&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fhan12-1.fna&oh=03_Q7cD3QGIjNK6gmy7tohnGa1lXIyKJcC1FsUN4F8PcXOFDHIlcA&oe=68F1F02C" alt="Ảnh 2">
+  </div>
+
+  <div class="image-box">
+    <img src="https://scontent.fhan5-2.fna.fbcdn.net/v/t1.15752-9/459217874_1104472877966936_1030312234181518597_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=0024fc&_nc_ohc=25BFDJCPmDkQ7kNvwFvsQpO&_nc_oc=AdnQ_fZBZYFoly4tSZFRRQViNpCpZX1E6CSUVwrhNnhNvWEC4F0qNXuwWvauIv2PasY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fhan5-2.fna&oh=03_Q7cD3AFzQfd09VvPmbNfBtnYacoOO14q14Iw_lZr8vjJqzydYQ&oe=68D40BC7" alt="Ảnh 3">
+  </div>
+
+  <div class="image-box">
+    <img src="https://scontent.fhan12-1.fna.fbcdn.net/v/t39.30808-6/474100501_122208637034080018_1155884655701406858_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_ohc=4fafhyWEOMMQ7kNvwESI6et&_nc_oc=AdkA5H0jEpnyJ2x2asv70cEl3rKZBzBPb8FjSb5bfLglD3_KHeYyjiBJ6Mr6kuK3KXU&_nc_zt=23&_nc_ht=scontent.fhan12-1.fna&_nc_gid=f7dKfXhHyF15fO-JqtSXag&oh=00_AfY0r2MIqnYkKKcfvpcMIaaK35Uw7kb_n87kOdSyVCn6tg&oe=68D0494D" alt="Ảnh 3">
+  </div>
+
+  <div class="image-box">
+    <img src="https://scontent.fhan12-1.fna.fbcdn.net/v/t1.15752-9/467475718_3924458194493587_7383383922780978952_n.png?_nc_cat=111&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeFVjwr3gcjupiNAcA_7jxsh4qxbZ-Hwn-TirFtn4fCf5JgJIMxmyTGIvKsq6XNNf8bj_P9fKud6NvelcX1IvDWG&_nc_ohc=xfCXQdTGxqAQ7kNvwESO_c8&_nc_oc=AdkT9iVv8N9eknlXp40lGZCxb0kVUixdYLDjw7DuglUkJY0ThIJ3Css5DRw-LYxcFRM&_nc_zt=23&_nc_ht=scontent.fhan12-1.fna&oh=03_Q7cD3QGeLZPf-x9pXN9bqHmXLQqUewelMD3Loc1JbED_J64PwA&oe=68F20665" alt="Ảnh 3">
+  </div>
+
+  <div class="image-box">
+    <img src="https://scontent.fhan12-1.fna.fbcdn.net/v/t1.15752-9/462549282_27282985931346931_442105287463370589_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeFk9kElnpFVn2_5lpiISdBwKuGFm9Owc8sq4YWb07Bzy3TZFjstSMbPpBMjNxu3ZkY3tLau_Nz0xI2WU1Ji7QQS&_nc_ohc=Ot9b6sev6cMQ7kNvwGkESpH&_nc_oc=AdkdB6yCIGvauVeG7K0iWBZT11z_E6T8bKeb8OyoTT-W3otx56Tt15IG7HcQHIbU-fw&_nc_zt=23&_nc_ht=scontent.fhan12-1.fna&oh=03_Q7cD3QFdWtF5MBACiE1mFy9OUOzkubpnvBwnvA31RtBcE1CSog&oe=68F1FDF8" alt="Ảnh 3">
+  </div>
+
+  <div class="image-box">
+    <img src="https://scontent.fhan12-1.fna.fbcdn.net/v/t39.30808-6/480228276_122213564894080018_8576770265701892200_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_ohc=lm70uU3ZnlEQ7kNvwF9XQmp&_nc_oc=AdkcGsqu1EGusamUS5TBvXKUw7_tgwNagnqE1momvU13UPUCwJARB8PTryaKkH7FFJM&_nc_zt=23&_nc_ht=scontent.fhan12-1.fna&_nc_gid=seFmL4k6vY_n3_tLgr9GYg&oh=00_AfaUDwJsYZHxExQhlQX8r6ouCyVlhuD00u07Vk2o-Et2rA&oe=68D03B40" alt="Ảnh 3">
+  </div>
+
+  <div class="image-box">
+    <img src="https://scontent.fhan12-1.fna.fbcdn.net/v/t1.15752-9/462535534_1226223211917802_5131818651596326016_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeG1flOsu90M_tvVqBZ6OXlqqRmJlFR1_VypGYmUVHX9XLh7ME4-CaXlPECQ264x_Kzok3J9A3wT0RSYUIk3QR9s&_nc_ohc=3jrPOjOqM1sQ7kNvwHgDQTf&_nc_oc=Adm6Xft9PP47NzX65Km_8pgC6BUE1sILpsI1bqRpEUjt_2cPdCeQzC8Xy_8lFCWpuoU&_nc_zt=23&_nc_ht=scontent.fhan12-1.fna&oh=03_Q7cD3QEkBiBs1QsmdbKYhU0PPZDZv3hylz78FoBO_IPuL2UJ1A&oe=68F1EA94" alt="Ảnh 3">
+  </div>
+
+  <div class="image-box">
+    <img src="phú.jpg" alt="Ảnh 3">
+  </div>
+
+  <div class="image-box">
+    <img src="https://scontent.fhan12-1.fna.fbcdn.net/v/t1.15752-9/414751273_3532942736958863_8627843467077409447_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=9f807c&_nc_eui2=AeE_GSmDzR4L26fhd_28HqefMHwFQXTttV4wfAVBdO21Xi1pvjFojES6qSZV1BTo4nE7Fz0BB_39keGH7xSGWA5l&_nc_ohc=00TyAchsehQQ7kNvwFq6r7Y&_nc_oc=Adnso5M0Loy9NqlIe0Q-2V869h_yhKQAPHrbZVevA4JgM2XOL5oHSRitdxjB2Ie7sGA&_nc_zt=23&_nc_ht=scontent.fhan12-1.fna&oh=03_Q7cD3QGqgPhfXqOOJfbHMoU5mQaKrFtYtEeUuEWC6qmVIyqInQ&oe=68F20E61" alt="Ảnh 3">
+  </div>
+
+  <button onclick="playAudio()" id="playBtn">▶ BẬT NHẠC</button>
+
+<video id="bg-audio" loop style="display:none">
+  <source src="hai.mp4" type="video/mp4">
+</video>
+
+<script>
+  function playAudio() {
+    const video = document.getElementById("bg-audio");
+    video.play();
+    document.getElementById("playBtn").style.display = "none"; // ẩn nút sau khi bấm
+  }
+</script>
+
+<style>
+  #playBtn {
+    font-size: 32px;
+    padding: 20px 50px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(45deg, #ff004c, #ff7b00, #fffb00);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    animation: glow 1.5s infinite alternate;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 20px #ff004c; }
+    to   { box-shadow: 0 0 40px #fffb00; }
+  }
+</style>
+
+</div>
+
+</body>
+</html>
